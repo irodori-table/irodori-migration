@@ -2,6 +2,8 @@
 name = "irodori-migration"
 version = "0.4.3-alpha.1"
 edition = "2021"
+# Resolve dependencies that still build on `rust-version`.
+resolver = "3"
 rust-version = "1.88"
 license = "0BSD"
 authors = ["Irodori Table contributors"]
