@@ -56,9 +56,16 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >-
-          gh release create "${GITHUB_REF_NAME}"
-          target/package/irodori-migration-*.crate
-          --verify-tag
-          --generate-notes
-          --title "irodori-migration ${GITHUB_REF_NAME}"
+        shell: bash
+        run: |
+          # A suffixed tag is a prerelease and must never become "latest".
+          channel=()
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            channel=(--prerelease --latest=false)
+          fi
+          gh release create "${GITHUB_REF_NAME}" \
+            target/package/irodori-migration-*.crate \
+            --verify-tag \
+            --generate-notes \
+            "${channel[@]}" \
+            --title "irodori-migration ${GITHUB_REF_NAME}"

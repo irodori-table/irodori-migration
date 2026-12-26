@@ -2,6 +2,12 @@
 
 All notable changes to `irodori-migration` are documented here.
 
+## 0.4.3-alpha.1 - 2026-12-27
+
+- Added English and Japanese documentation.
+- Updated repository links for the move to the irodori-table organization.
+- Suffixed release tags are now published as GitHub prereleases.
+
 ## 0.4.2 - 2026-07-23
 
 - Added RustSec dependency auditing to continuous integration and releases.
